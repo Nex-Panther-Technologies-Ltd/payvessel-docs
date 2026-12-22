@@ -27,7 +27,7 @@ description: "Create virtual bank accounts for customers: STATIC (permanent) or 
 | **BVN/NIN** | 9PSB and DotMFB: optional; PalmPay: required | Not required |
 | **Storage** | Can store in your DB; customer can save as beneficiary | Do **not** store; create when you need it |
 | **After use** | Stays valid | Becomes invalid immediately after use |
-| **Daily limit** | 9PSB and DotMFB: 30k (without BVN/NIN); upgrade to lift limit | N/A |
+| **Daily limit** | 9PSB and DotMFB tier 0: ₦100,000 per day without BVN/NIN; upgrade to lift the limit | N/A |
 
 <Warning>
 **DYNAMIC accounts:** If a customer sends money to an expired or already-used DYNAMIC account, they will receive a **refund**. Always create a new DYNAMIC account per transaction when using one-time flows.
@@ -55,8 +55,8 @@ Both STATIC and DYNAMIC accounts can be created with these partner banks:
 | Rubies MFB | `090175` |
 
 **KYC Requirements:**
-- **9PSB Static**: KYC optional (no BVN/NIN needed to create; 30k daily limit applies)
-- **DotMFB Static**: KYC optional (no BVN/NIN needed to create; 30k daily limit applies). `date_of_birth` and `gender` may be omitted; the real date of birth is sent to Dot when the customer is upgraded.
+- **9PSB Static**: KYC optional. An account opened without BVN or NIN is tier 0 and can receive up to ₦100,000 per day. Upgrade the account to lift this limit.
+- **DotMFB Static**: KYC optional. An account opened without BVN or NIN is tier 0 and can receive up to ₦100,000 per day. Upgrade the account to lift this limit. `date_of_birth` and `gender` may be omitted; the real date of birth is sent to Dot when the customer is upgraded.
 - **Palmpay Static**: KYC required (BVN or NIN must be provided)
 - **9PSB Dynamic**: No KYC required
 - **DotMFB Dynamic**: No KYC required
@@ -73,12 +73,14 @@ You can request accounts for one or both banks by passing their codes in the `ba
 - **One-time checkout**: Use **DYNAMIC**: create an account when the user chooses “Pay with bank transfer”, show the details, and do not reuse that account.
 ## Upgrading Static Accounts
 
-When a customer's 9PSB or DotMFB static account receives funds exceeding the 30k daily limit, they must upgrade the account by providing their BVN and NIN. You can implement this upgrade flow in two ways:
+A 9PSB or DotMFB static account opened without BVN or NIN is **tier 0**. Tier 0 accounts can receive up to **₦100,000 per day**. This daily limit applies only while the account is tier 0.
+
+To receive more, upgrade the account by providing the customer's BVN or NIN. You can implement this upgrade flow in two ways:
 
 1. **Merchant-initiated**: Merchant upgrades the account on their dashboard
 2. **Customer-initiated**: Customer upgrades via your platform using the [Update Virtual Account](/api-reference/virtual-accounts/update-virtual-account) API endpoint
 
-Once upgraded, the customer's account will have no daily limit restrictions.
+Once upgraded, the tier 0 daily limit no longer applies.
 ***
 
 ## API reference (code, payload, response)

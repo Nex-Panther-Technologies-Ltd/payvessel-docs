@@ -9,13 +9,14 @@ Create a reserved virtual bank account (STATIC or DYNAMIC). Authentication is co
 
 **Supported Banks:**
 - **PalmPay** (`999991`): Requires BVN/NIN for both STATIC and DYNAMIC accounts
-- **9Payment Service Bank** (`120001`): For STATIC accounts, KYC is optional (30k daily limit); for DYNAMIC accounts, no KYC required
+- **9Payment Service Bank** (`120001`): For STATIC accounts, KYC is optional. A tier 0 account opened without BVN or NIN can receive up to ₦100,000 per day and can be upgraded. For DYNAMIC accounts, no KYC required
+- **DotMFB** (`50162`): For STATIC accounts, KYC is optional. A tier 0 account opened without BVN or NIN can receive up to ₦100,000 per day and can be upgraded. `date_of_birth` and `gender` are also optional. For DYNAMIC accounts, no KYC required
 
-**Note on 9PSB Static Accounts:** When you create a 9PSB STATIC account without BVN/NIN, the account will have a 30,000 NGN daily receive limit. If your customer needs to receive more, they must upgrade the account by providing their BVN/NIN using the [Update Virtual Account](/api-reference/virtual-accounts/update-virtual-account) endpoint.
+**Note on tier 0 Static Accounts:** When you create a 9PSB or DotMFB STATIC account without BVN/NIN, the account is tier 0 and can receive up to ₦100,000 per day. If your customer needs to receive more, upgrade the account by providing their BVN or NIN using the [Update Virtual Account](/api-reference/virtual-accounts/update-virtual-account) endpoint.
 
 **Example request body (STATIC with 9PSB - KYC Optional):**
 
-For a 9PSB STATIC account without KYC (30k daily limit):
+For a 9PSB STATIC account without KYC (tier 0, ₦100,000 daily limit):
 
 ```json
 {
@@ -123,6 +124,6 @@ curl -X POST "https://api.payvessel.com/pms/api/external/request/customerReserve
 
 For concepts and when to use STATIC vs DYNAMIC, see the [Customer Reserved Account](/accept-payment/customer-reserved-account) guide.
 
-## Upgrading 9PSB Static Accounts
+## Upgrading tier 0 Static Accounts
 
-When a customer's 9PSB static account (created without BVN/NIN) reaches its 30k daily limit, they must provide their BVN and NIN to remove the restriction. Use the [Update Virtual Account](/api-reference/virtual-accounts/update-virtual-account) endpoint to upgrade the account.
+When a customer's 9PSB or DotMFB static account is tier 0 (created without BVN/NIN), it can receive up to ₦100,000 per day. To lift that limit, upgrade the account by providing their BVN or NIN. Use the [Update Virtual Account](/api-reference/virtual-accounts/update-virtual-account) endpoint.

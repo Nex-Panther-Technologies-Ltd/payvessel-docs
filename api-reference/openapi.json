@@ -1909,7 +1909,7 @@
     "/pms/api/external/request/customerReservedAccount/{account_number}/": {
       "put": {
         "summary": "Update Virtual Account",
-        "description": "Upgrade a 9PSB static virtual account by providing BVN and NIN to remove the 30k daily receive limit.",
+        "description": "Upgrade a tier 0 9PSB or DotMFB static virtual account by providing BVN or NIN to remove the ₦100,000 daily receive limit.",
         "parameters": [
           {
             "name": "account_number",
@@ -7166,7 +7166,7 @@
           },
           "bvn": {
             "type": "string",
-            "description": "Customer Bank Verification Number. Required for STATIC accounts except 9PSB (120001) and DotMFB (50162), which can be opened without BVN or NIN and are then capped by the daily no-identity limit."
+            "description": "Customer Bank Verification Number. Required for STATIC accounts except 9PSB (120001) and DotMFB (50162), which can be opened without BVN or NIN as tier 0 accounts and can then receive up to ₦100,000 per day until upgraded."
           },
           "nin": {
             "type": "string",

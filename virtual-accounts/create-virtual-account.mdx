@@ -23,7 +23,7 @@ The PayVessel **virtual account API** creates a unique virtual bank account for 
 | DotMFB              | `50162` |
 | Rubies MFB          | `090175` |
 
-STATIC 9PSB and DotMFB accounts can be created without BVN or NIN. Inflows to those accounts are capped by the daily no-identity limit until identity is supplied. DotMFB also accepts a create without `date_of_birth` or `gender`; placeholders are used until the customer is upgraded and the real date of birth is sent to Dot.
+STATIC 9PSB and DotMFB accounts can be created without BVN or NIN. Those accounts are tier 0 and can receive up to ₦100,000 per day until they are upgraded with a BVN or NIN. DotMFB also accepts a create without `date_of_birth` or `gender`; placeholders are used until the customer is upgraded and the real date of birth is sent to Dot.
 
 ## How it works
 

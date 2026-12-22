@@ -1,14 +1,14 @@
 ---
 title: "Update Virtual Account"
-description: "Upgrade a 9PSB static virtual account by providing BVN and NIN to remove the 30k daily limit."
+description: "Upgrade a tier 0 9PSB or DotMFB static virtual account by providing BVN or NIN to remove the ₦100,000 daily limit."
 keywords: ["virtual account API", "update virtual account", "upgrade account", "BVN", "NIN"]
 openapi: "api-reference/openapi.json PUT /pms/api/external/request/customerReservedAccount/{account_number}/"
 ---
 
-Upgrade a 9PSB static virtual account by providing the customer's BVN and NIN. This removes the 30,000 NGN daily receive limit.
+Upgrade a tier 0 9PSB or DotMFB static virtual account by providing the customer's BVN or NIN. This removes the ₦100,000 daily receive limit that applies while the account is tier 0.
 
 **When to use this endpoint:**
-When a customer's 9PSB static account (created without initial KYC) is about to or has exceeded the 30k daily receive limit, they must upgrade by providing their BVN and NIN. You can implement this upgrade flow on your platform using this endpoint, or merchants can upgrade directly on the PayVessel dashboard.
+When a customer's 9PSB or DotMFB static account was created without BVN or NIN, it is tier 0 and can receive up to ₦100,000 per day. Upgrade it by providing BVN or NIN so the customer can receive more. You can implement this upgrade flow on your platform using this endpoint, or merchants can upgrade directly on the PayVessel dashboard.
 
 **Request body:**
 
