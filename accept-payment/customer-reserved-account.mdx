@@ -9,7 +9,7 @@ description: "Create virtual bank accounts for customers: STATIC (permanent) or 
 
 <CardGroup cols={2}>
   <Card title="STATIC account" icon="university">
-    Permanent account. **9PSB: KYC optional** (30k daily limit, can upgrade). **Palmpay: KYC required**. Safe to store and reuse.
+    Permanent account. Safe to store and reuse. 9PSB and DotMFB can be opened without BVN or NIN; PalmPay still needs one of them.
   </Card>
   <Card title="DYNAMIC account" icon="bolt">
     Temporary, one-time use. No KYC required. Create when needed; do not store.
@@ -24,10 +24,10 @@ description: "Create virtual bank accounts for customers: STATIC (permanent) or 
 |--|------------|-------------|
 | **Lifespan** | Permanent | Temporary, single use |
 | **Use case** | Recurring payments, wallet funding, saved beneficiaries | One-time payment (e.g. checkout) |
-| **BVN/NIN** | 9PSB: Optional; Palmpay: Required | Not required |
+| **BVN/NIN** | 9PSB and DotMFB: optional; PalmPay: required | Not required |
 | **Storage** | Can store in your DB; customer can save as beneficiary | Do **not** store; create when you need it |
 | **After use** | Stays valid | Becomes invalid immediately after use |
-| **Daily limit** | 9PSB: 30k (without BVN/NIN); upgrade to lift limit | N/A |
+| **Daily limit** | 9PSB and DotMFB: 30k (without BVN/NIN); upgrade to lift limit | N/A |
 
 <Warning>
 **DYNAMIC accounts:** If a customer sends money to an expired or already-used DYNAMIC account, they will receive a **refund**. Always create a new DYNAMIC account per transaction when using one-time flows.
@@ -51,11 +51,15 @@ Both STATIC and DYNAMIC accounts can be created with these partner banks:
 |------|------|
 | PalmPay | `999991` |
 | 9Payment Service Bank | `120001` |
+| DotMFB | `50162` |
+| Rubies MFB | `090175` |
 
 **KYC Requirements:**
 - **9PSB Static**: KYC optional (no BVN/NIN needed to create; 30k daily limit applies)
+- **DotMFB Static**: KYC optional (no BVN/NIN needed to create; 30k daily limit applies). `date_of_birth` and `gender` may be omitted; the real date of birth is sent to Dot when the customer is upgraded.
 - **Palmpay Static**: KYC required (BVN or NIN must be provided)
 - **9PSB Dynamic**: No KYC required
+- **DotMFB Dynamic**: No KYC required
 - **Palmpay Dynamic**: No KYC required
 
 You can request accounts for one or both banks by passing their codes in the `bankcode` array.
@@ -67,9 +71,9 @@ You can request accounts for one or both banks by passing their codes in the `ba
 - **Single-service payments** (e.g. electricity, ISP): Reserve an account per customer so they pay by transfer; you get notifications and can confirm payment.
 - **Wallets / top-up** (e.g. super agents, investment apps, logistics): Use **STATIC** accounts so each customer has a permanent account number to fund their wallet.
 - **One-time checkout**: Use **DYNAMIC**: create an account when the user chooses “Pay with bank transfer”, show the details, and do not reuse that account.
-## Upgrading 9PSB Static Accounts
+## Upgrading Static Accounts
 
-When a customer's 9PSB static account receives funds exceeding the 30k daily limit, they must upgrade the account by providing their BVN and NIN. You can implement this upgrade flow in two ways:
+When a customer's 9PSB or DotMFB static account receives funds exceeding the 30k daily limit, they must upgrade the account by providing their BVN and NIN. You can implement this upgrade flow in two ways:
 
 1. **Merchant-initiated**: Merchant upgrades the account on their dashboard
 2. **Customer-initiated**: Customer upgrades via your platform using the [Update Virtual Account](/api-reference/virtual-accounts/update-virtual-account) API endpoint

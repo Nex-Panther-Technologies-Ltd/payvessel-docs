@@ -7143,7 +7143,8 @@
               "type": "string",
               "enum": [
                 "999991",
-                "120001"
+                "120001",
+                "50162"
               ]
             },
             "example": [
@@ -7165,11 +7166,21 @@
           },
           "bvn": {
             "type": "string",
-            "description": "Customer Bank Verification Number (required for STATIC accounts)"
+            "description": "Customer Bank Verification Number. Required for STATIC accounts except 9PSB (120001) and DotMFB (50162), which can be opened without BVN or NIN and are then capped by the daily no-identity limit."
           },
           "nin": {
             "type": "string",
             "description": "Customer National Identification Number (use when BVN is unavailable)"
+          },
+          "date_of_birth": {
+            "type": "string",
+            "format": "date",
+            "description": "Customer date of birth. Optional. DotMFB uses a placeholder when this is omitted and updates Dot when the customer later supplies a real date of birth."
+          },
+          "gender": {
+            "type": "string",
+            "enum": ["MALE", "FEMALE"],
+            "description": "Customer gender. Optional. DotMFB uses a placeholder when this is omitted."
           }
         }
       },
